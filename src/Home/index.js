@@ -39,8 +39,8 @@ class Home extends Component {
         queryString.parse(this.props.location.search).lng
       );
     } else if (this.props.match.params && this.props.match.params.citySlug) {
-      const key = this.props.match.params.citySlug.replace('-', '').toLowerCase();
-      const currentCity = window.cities.find(city => city.city.replace(' ', '').replace('-', '').toLowerCase() === key);
+      const key = this.props.match.params.citySlug.replace(/-/g, '').toLowerCase();
+      const currentCity = window.cities.find(city => city.city.replace(/[ -]/g, '').toLowerCase() === key);
 
       if (currentCity) {
         return new adhan.Coordinates(
